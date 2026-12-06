@@ -1,0 +1,24 @@
+RolixAuth - login/register screen for ROLIX SMP (Paper Dialog API)
+
+Requirements
+  - Paper 1.21.7 or newer (the Dialog API does not exist before that)
+  - Players need Minecraft 1.21.6+ to see the login screen
+    (older clients can still use /login and /register in chat)
+
+Build (JDK 21 + Maven):   mvn clean package
+Output:                   target/RolixAuth.jar  -> put it in the server's plugins/ folder
+
+How it works
+  - New player  -> "Create Account" screen (password + confirmation)
+  - Returning   -> "Log In" screen
+  - Until logged in a player cannot move, chat, use commands (except /login /register),
+    break/place blocks, interact, take damage or open inventories.
+  - 3 wrong passwords = kick. 120 seconds without logging in = kick.
+  - Passwords are stored hashed (PBKDF2-HMAC-SHA256 + random salt) in plugins/RolixAuth/data.yml
+
+Commands
+  /login <password>                      (alias /l)
+  /register <password> <password>        (alias /reg)
+  /changepassword <old> <new>
+  /rauth unregister <player>             admin (rolixauth.admin, default: op)
+  /rauth reload                          admin

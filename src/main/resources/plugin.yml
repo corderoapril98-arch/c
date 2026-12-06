@@ -1,0 +1,23 @@
+name: RolixAuth
+version: 1.0
+main: com.rolix.auth.RolixAuth
+api-version: "1.21"
+commands:
+  login:
+    description: Log in to the server
+    usage: /login <password>
+    aliases: [l]
+  register:
+    description: Create an account
+    usage: /register <password> <confirmPassword>
+    aliases: [reg]
+  changepassword:
+    description: Change your password
+    usage: /changepassword <oldPassword> <newPassword>
+    aliases: [changepass]
+  rauth:
+    description: RolixAuth admin command
+    usage: /rauth <unregister|reload> [player]
+permissions:
+  rolixauth.admin:
+    default: op
